@@ -1,0 +1,92 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+body {
+  background: url(../public/BG.avif);
+  background-size: cover ;
+  background-position: center;
+  background-repeat: no-repeat;
+
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
+    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
+    sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+
+
+code {
+  font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New',
+    monospace;
+}
+
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+
+}
+
+
+
+::-webkit-scrollbar-track {
+  background-color: white;
+  border-radius: 10px;
+
+}
+
+::-webkit-scrollbar-thumb {
+  background-color: rgba(0, 0, 0, 0.621);
+  border-radius: 10px;
+}
+
+.message {
+  max-width: 40%;
+  padding: 10px 14px;
+  margin: 5px 0;
+  border-radius: 16px;
+  position: relative;
+  word-break: break-word;
+  font-size: 14px;
+  line-height: 1.4;
+  
+}
+
+/* Auth user (right side) bubble */
+.message.auth {
+  margin-left: auto;
+  text-align: right;
+  border-bottom-right-radius: 4px;
+  position: relative;
+}
+
+/* Receiver user (left side) bubble */
+.message.receiver {
+  margin-right: auto;
+  text-align: left;
+  border-bottom-left-radius: 4px;
+  position: relative;
+}
+
+
+.message.receiver::before {
+  content: '';
+  position: absolute;
+  top: -5px;
+  left: 10px;
+  border-width: 6px;
+  border-style: solid;
+  border-color: transparent transparent #cbd5e1 transparent; /* match bg-slate-300 */
+}
+
+.message.auth::before {
+  content: '';
+  position: absolute;
+  top: -5px; /* move tail above bubble */
+  right: 10px; /* adjust closer/farther from corner */
+  border-width: 6px;
+  border-style: solid;
+  border-color: transparent transparent #cbd5e1 transparent; /* match bg-slate-300 */
+}
